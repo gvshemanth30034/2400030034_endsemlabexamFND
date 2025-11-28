@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Course Feedback Form</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #eef1f5;
+        padding: 20px;
+    }
+    .container {
+        width: 420px;
+        margin: auto;
+        background: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    label {
+        font-weight: bold;
+        display: block;
+        margin-top: 10px;
+    }
+    input, select, textarea {
+        width: 100%;
+        padding: 10px;
+        margin-top: 6px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+    button {
+        margin-top: 20px;
+        width: 100%;
+        padding: 12px;
+        border: none;
+        background: #007bff;
+        color: white;
+        font-size: 16px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #0056b3;
+    }
+    #successMsg {
+        margin-top: 15px;
+        padding: 12px;
+        background: #d4edda;
+        color: #155724;
+        border-left: 5px solid #28a745;
+        display: none;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Course Feedback Form</h2>
+
+    <form id="feedbackForm">
+
+        <label>Name *</label>
+        <input type="text" id="name" required>
+
+        <label>Course *</label>
+        <select id="course" required>
+            <option value="">-- Select Course --</option>
+            <option>C Programming</option>
+            <option>Python</option>
+            <option>Java</option>
+            <option>Data Structures</option>
+        </select>
+
+        <label>Rating *</label>
+        <select id="rating" required>
+            <option value="">-- Rate the Course --</option>
+            <option>5 - Excellent</option>
+            <option>4 - Good</option>
+            <option>3 - Average</option>
+            <option>2 - Poor</option>
+            <option>1 - Very Poor</option>
+        </select>
+
+        <label>Comments *</label>
+        <textarea id="comments" rows="4" required></textarea>
+
+        <label>Upload File (optional)</label>
+        <input type="file" id="fileUpload" accept=".pdf,.jpg,.png,.doc,.docx">
+
+        <button type="submit">Submit Feedback</button>
+
+        <div id="successMsg">✔ Feedback submitted successfully!</div>
+
+    </form>
+</div>
+
+<script>
+document.getElementById("feedbackForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    // Validate required fields
+    let name = document.getElementById("name").value.trim();
+    let course = document.getElementById("course").value;
+    let rating = document.getElementById("rating").value;
+    let comments = document.getElementById("comments").value.trim();
+
+    if (name === "" || course === "" || rating === "" || comments === "") {
+        alert("Please fill all required fields.");
+        return;
+    }
+
+    // Show success message
+    document.getElementById("successMsg").style.display = "block";
+
+    // Reset form
+    document.getElementById("feedbackForm").reset();
+
+    // Hide after 3 sec
+    setTimeout(() => {
+        document.getElementById("successMsg").style.display = "none";
+    }, 3000);
+});
+</script>
+
+</body>
+</html>
